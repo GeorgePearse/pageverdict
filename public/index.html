@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-demo="false">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pageverdict · HTML review</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <strong><b>✓</b> Pageverdict</strong><span id="revision"></span
+      ><span id="role"></span><button id="logout">Sign out</button>
+    </header>
+    <form id="login" hidden>
+      <h2>Open review</h2>
+      <label
+        >Access token<input
+          type="password"
+          required
+          autocomplete="off"
+          id="token" /></label
+      ><button class="primary">Continue</button>
+    </form>
+    <main hidden>
+      <section>
+        <nav>
+          <span>Choose a paragraph to review</span
+          ><button id="export">Export HTML</button>
+        </nav>
+        <iframe title="Rendered document" sandbox="allow-same-origin"></iframe>
+      </section>
+      <aside>
+        <nav>
+          <button data-tab="Review">Review</button
+          ><button data-tab="Compare">Compare</button
+          ><button data-tab="History">History</button>
+        </nav>
+        <div id="panel"></div>
+      </aside>
+    </main>
+    <div role="alert" hidden></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

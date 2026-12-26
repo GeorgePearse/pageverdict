@@ -1,0 +1,24 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npm run test:browser
+      - run: docker build -t pageverdict:test .
+      - name: Check container startup
+        run: |
+          docker run -d --name pv -p 127.0.0.1:3020:3000 \
+            -e OWNER_TOKEN="$(openssl rand -hex 32)" \
+            -e AGENT_TOKEN="$(openssl rand -hex 32)" \
+            -e REVIEWER_TOKEN="$(openssl rand -hex 32)" pageverdict:test
+          curl --retry 10 --retry-connrefused --fail http://127.0.0.1:3020/health
